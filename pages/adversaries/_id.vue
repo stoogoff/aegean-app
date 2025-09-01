@@ -29,9 +29,10 @@ export default {
 
 	async fetch() {
 		const { params } = this.$nuxt.context
-
+		console.log('fetch')
 		this.filtered = this.adversaries = await this.$adversaries.all()
 		this.adversary = this.$adversaries.byId(params.id)
+		console.log('_id loaded adversary', this.adversary)
 	},
 
 	data() {

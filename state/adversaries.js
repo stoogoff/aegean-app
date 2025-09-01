@@ -10,7 +10,7 @@ import {
 	KEY_PROPERTY,
 	KEY_WEAPON,
 } from '~/utils/config'
-import { getStats, isWeapon } from '~/utils/system'
+import { getStats, isWeapon, isRangedWeapon } from '~/utils/system'
 
 // data imports
 import abilities from '~/static/data/abilities.json'
@@ -24,7 +24,7 @@ const ADVERSARIES = [
 	...all.map(adv => ({ id: id(adv.title), ...adv }))
 ].sort(sortByProperty('title'))
 
-const weapons = [...attacks, equipment.filter(({ category }) => isWeapon(category))]
+const weapons = [...attacks, ...equipment.filter(({ category }) => isWeapon(category))]
 
 const getWeaponProperties = property => getStats(properties, KEY_PROPERTY, property)
 const getAbilityStats = ability => getStats(abilities, KEY_ABILITY, ability)
@@ -44,7 +44,7 @@ const getAttackStats = attack => {
 	if(item.stats.thrown) {
 		// all thrown weapons use Might
 		item.stats.thrown.characteristic = STAT_MIGHT
-		item.stats.thrown.properties = stats.thrown.properties.map(property => getWeaponProperties(property)).filter(weapon => !!weapon)
+		item.stats.thrown.properties = item.stats.thrown.properties.map(property => getWeaponProperties(property)).filter(weapon => !!weapon)
 	}
 
 	return item

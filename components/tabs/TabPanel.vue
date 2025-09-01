@@ -12,10 +12,6 @@ export default Vue.component('TabPanel', {
 			type: String,
 			required: true,
 		},
-		icon: {
-			type: String,
-			required: true,
-		},
 		disabled: {
 			type: Boolean,
 			default: false,

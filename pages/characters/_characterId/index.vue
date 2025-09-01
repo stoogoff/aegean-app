@@ -11,7 +11,7 @@
 			<div class="container">
 				<we-link-action :to="`/characters/${character.slug}/edit`">Edit</we-link-action>
 				<tab-group>
-					<tab-panel title="Stats" icon="dice-d10">
+					<tab-panel title="Stats">
 						<h2 class="meander"><span>Characteristics</span></h2>
 						<div class="grid grid-cols-2 md:grid-cols-5 gap-2">
 							<box-view
@@ -53,7 +53,7 @@
 							</div>
 						</div>
 					</tab-panel>
-					<tab-panel title="Equipment" icon="sword">
+					<tab-panel title="Equipment">
 						<section class="mt-4 mb-8 md:grid md:grid-cols-5 gap-4">
 							<div class="md:col-span-4">
 								<h2>Weapons</h2>
@@ -82,7 +82,7 @@
 							<equipment-table :equipment="equipment" />
 						</section>
 					</tab-panel>
-					<tab-panel title="Talents" icon="script-outline">
+					<tab-panel title="Talents">
 						<section v-if="gifts.length" class="mt-4 mb-8">
 							<h3>Gifts</h3>
 							<simple-accordion-group :items="gifts" />
@@ -93,14 +93,14 @@
 							<p v-else><em>No talents selected.</em></p>
 						</section>
 					</tab-panel>
-					<tab-panel title="Background" icon="account">
+					<tab-panel title="Background">
 						<h2 class="meander"><span>Background</span></h2>
 						<section class="md:grid grid-cols-2 gap-x-4">
 							<div>
 								<definition-term definition="Heritage">{{ character.heritage }}</definition-term>
 								<definition-term v-if="hasDivineHeritage" definition="Parent">{{ character.parent }}</definition-term>
 								<definition-term definition="Background">{{ character.background }}</definition-term>
-								<definition-term definition="Fate">{{ character.attributes.Fate }}</definition-term>
+								<definition-term definition="Fate">{{ character.fate }}</definition-term>
 							</div>
 							<p class="px-1 py-2 md:px-0 md:py-1">{{ character.description }}</p>
 						</section>
@@ -114,7 +114,7 @@
 							<simple-accordion-group :items="cults" />
 						</section>
 					</tab-panel>
-					<tab-panel title="The Gods" v-if="favour.length > 0 || disfavour.length > 0" icon="flash">
+					<tab-panel title="The Gods" v-if="favour.length > 0 || disfavour.length > 0">
 						<section v-if="favour.length" class="mt-4 mb-8">
 							<h3>Favour</h3>
 							<simple-accordion-group :items="favour" />
@@ -145,6 +145,7 @@ export default {
 		const { params } = this.$nuxt.context
 
 		this.character = await this.$characters.byId(params.characterId)
+		console.log({ character: this.character })
 	},
 	fetchOnServer: false,
 

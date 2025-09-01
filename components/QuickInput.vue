@@ -8,6 +8,7 @@
 				type="text"
 				class="font-sans text-sm px-2 py-1 border w-20"
 				@input="$emit('input', $event.target.value)"
+				@focus="$emit('focus')"
 			/>
 		</div>
 		<aside :class="`mt-2 text-sm message ${error ? 'warning' : ''}`">{{ message || ' ' }}</aside>

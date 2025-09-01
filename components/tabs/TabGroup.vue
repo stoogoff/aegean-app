@@ -3,7 +3,7 @@
 		<div class="text-sm font-medium text-center border-b tab-group">
 			<ul :class="`grid -mb-px grid-cols-${tabs.length}`">
 				<li
-					class="tab-item cursor-pointer inline-block px-4 py-2 rounded-t-lg border-b-2 border-transparent flex gap-2"
+					class="tab-item cursor-pointer inline-block px-4 py-2 rounded-t-lg border-b-2 border-transparent text-center"
 					:class="{ active: tab.active, disabled: tab.disabled }"
 					v-for="(tab, idx) in tabs"
 					:key="`tab_${idx}`"
@@ -11,8 +11,7 @@
 					@keypress.space.prevent="activate(tab)"
 					@click="activate(tab)"
 				>
-					<span class="flex-none" v-html="iconActual(tab.icon)" />
-					<span class="hidden md:inline">{{ tab.title }}</span>
+					{{ tab.title }}
 				</li>
 			</ul>
 		</div>

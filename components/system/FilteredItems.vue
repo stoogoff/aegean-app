@@ -1,6 +1,13 @@
 <template>
 	<div>
-		<select-filter label="Search" :list="all" property="title" @filter="filter" @select="add" />
+		<select-filter
+			label="Search"
+			:list="all"
+			:chip="chip"
+			property="title"
+			@filter="filter"
+			@select="add"
+		/>
 		<div class="mt-4" v-if="selected.length">
 			<accordion-group>
 				<accordion-item
@@ -48,6 +55,10 @@ export default Vue.component('FilteredItems', {
 		multiple: {
 			type: Boolean,
 			default: false,
+		},
+		chip: {
+			type: String,
+			default: '',
 		},
 	},
 

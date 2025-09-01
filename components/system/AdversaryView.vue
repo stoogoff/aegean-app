@@ -152,11 +152,11 @@ export default Vue.component('AdversaryView', {
 	methods: {
 		getDiceTotal(attack) {
 			const characteristic = Math.max(
-				this.adversary.characteristics[attack.characteristic],
-				this.adversary.characteristics[STAT_MIGHT]
+				parseInt(this.adversary.characteristics[attack.stats.characteristic] || 0),
+				parseInt(this.adversary.characteristics[STAT_MIGHT] || 0)
 			)
-
-			const result = characteristic + (this.adversary.skills[attack.skill] || 0)
+			const result = characteristic +
+				(parseInt(this.adversary.skills[attack.stats.skill]) || 0)
 
 			// exception for thrown axes
 			if(attack.title === 'Axe (thrown)') {

@@ -2,7 +2,7 @@
 import { EQUIPMENT_CATEGORIES } from '~/utils/config'
 
 export const isMeleeWeapon = category => category === EQUIPMENT_CATEGORIES.WEAPON_MELEE
-export const isRangedWeapon = category => category === EQUIPMENT_CATEGORIES.WEAPON_RANGED
+export const isRangedWeapon = category => category === EQUIPMENT_CATEGORIES.WEAPON_MISSILE
 export const isShield = category => category === EQUIPMENT_CATEGORIES.SHIELD
 export const isArmour = category => category === EQUIPMENT_CATEGORIES.ARMOUR
 export const isWeapon = category =>

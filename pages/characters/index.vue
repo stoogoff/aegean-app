@@ -20,7 +20,7 @@
 			<div v-else>
 				<p>Use the button below to create a new character. Once you’ve created a character they will appear here.</p>
 			</div>
-			<we-link-action to="/characters/new" type="primary" block outlined>Create Character</we-link-action>
+			<we-button-action outlined block @click="createCharacter">Create Character</we-button-action>
 		</div>
 	</article>
 </template>
@@ -41,6 +41,13 @@ export default {
 	},
 
 	methods: {
+		async createCharacter() {
+			const { redirect } = this.$nuxt.context
+			const character = await this.$characters.create()
+
+			redirect(`/characters/${character.slug}/edit`)
+		},
+
 		// TODO modal
 		async deleteCharacter(current) {
 			await this.$characters.delete(current)
